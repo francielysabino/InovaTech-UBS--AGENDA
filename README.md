@@ -1,15 +1,25 @@
-# InovaTech – Agenda da UBS
+# Requisitos funcionais do InovaTech
 
-Sistema web simples de agendamento e fila do dia para a recepção de uma UBS.
-Este é o MVP do projeto de software da Experiência Prática.
+## RF01 (Obrigatório): cadastrar paciente
+O sistema deve permitir cadastrar um paciente com nome completo e data de nascimento (obrigatórios) e telefone (opcional). Não pode existir outro paciente com o mesmo nome e a mesma data de nascimento.
+Aceite: cadastro válido é gravado e aparece na busca; cadastro com campo obrigatório vazio ou repetido é recusado com mensagem.
 
-## O que o sistema faz
-- Cadastra pacientes em um só lugar
-- Marca agendamentos sem repetir horário
-- Mostra a fila do dia em ordem de horário
+## RF02 (Obrigatório): buscar paciente por nome
+A busca aceita parte do nome.
+Aceite: ao digitar parte do nome de um paciente de teste, ele aparece na lista com nome e data de nascimento.
+Depende de: RF01.
 
-## Tecnologias
-Python, Flask, SQLAlchemy, SQLite e pytest.
+## RF03 (Obrigatório): registrar agendamento
+O agendamento é ligado a um paciente cadastrado, com data, horário e tipo de atendimento. Não pode haver outro agendamento com status "agendado" na mesma data e horário.
+Aceite: horário livre é gravado; horário ocupado é recusado com aviso na tela.
+Depende de: RF01 e RF02.
 
-## Observação
-Todos os dados usados nos testes são fictícios.
+## RF04 (Obrigatório): exibir a fila do dia
+A fila mostra os agendamentos de uma data, em ordem de horário, apenas com status "agendado".
+Aceite: três agendamentos de teste no mesmo dia aparecem do menor para o maior horário.
+Depende de: RF03.
+
+## RF05 (Desejável): cancelar agendamento
+O cancelamento muda o status para "cancelado" e não exclui o registro.
+Aceite: o agendamento cancelado sai da fila do dia e continua guardado no banco.
+Depende de: RF03 e RF04.
