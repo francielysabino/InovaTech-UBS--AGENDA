@@ -1,25 +1,25 @@
-# Requisitos funcionais do InovaTech
+# Modelo de dados do InovaTech
 
-## RF01 (Obrigatório): cadastrar paciente
-O sistema deve permitir cadastrar um paciente com nome completo e data de nascimento (obrigatórios) e telefone (opcional). Não pode existir outro paciente com o mesmo nome e a mesma data de nascimento.
-Aceite: cadastro válido é gravado e aparece na busca; cadastro com campo obrigatório vazio ou repetido é recusado com mensagem.
+## Paciente
+Guarda o cadastro básico de cada paciente, uma só vez.
+- id_paciente: inteiro, automático, único (identificador)
+- nome_completo: texto, obrigatório
+- data_nascimento: data, obrigatória
+- telefone: texto, opcional
+Regra: nome completo e data de nascimento não podem se repetir.
 
-## RF02 (Obrigatório): buscar paciente por nome
-A busca aceita parte do nome.
-Aceite: ao digitar parte do nome de um paciente de teste, ele aparece na lista com nome e data de nascimento.
-Depende de: RF01.
+## Agendamento
+Guarda cada marcação de atendimento.
+- id_agendamento: inteiro, automático, único (identificador)
+- id_paciente: inteiro, obrigatório (liga ao paciente)
+- data_atendimento: data, obrigatória
+- horario: hora, obrigatória
+- tipo_atendimento: texto, obrigatório (consulta, vacina, curativo ou outro)
+- status: texto, obrigatório (agendado, atendido ou cancelado; padrão agendado)
+Regra: não pode haver dois agendamentos "agendado" na mesma data e horário.
 
-## RF03 (Obrigatório): registrar agendamento
-O agendamento é ligado a um paciente cadastrado, com data, horário e tipo de atendimento. Não pode haver outro agendamento com status "agendado" na mesma data e horário.
-Aceite: horário livre é gravado; horário ocupado é recusado com aviso na tela.
-Depende de: RF01 e RF02.
+## Relacionamento
+Um paciente tem muitos agendamentos (1 para N). Cada agendamento pertence a um único paciente, ligado por id_paciente.
 
-## RF04 (Obrigatório): exibir a fila do dia
-A fila mostra os agendamentos de uma data, em ordem de horário, apenas com status "agendado".
-Aceite: três agendamentos de teste no mesmo dia aparecem do menor para o maior horário.
-Depende de: RF03.
-
-## RF05 (Desejável): cancelar agendamento
-O cancelamento muda o status para "cancelado" e não exclui o registro.
-Aceite: o agendamento cancelado sai da fila do dia e continua guardado no banco.
-Depende de: RF03 e RF04.
+## Minimização de dados
+O sistema não guarda CPF, endereço nem informações clínicas. Os testes usam apenas dados fictícios.
